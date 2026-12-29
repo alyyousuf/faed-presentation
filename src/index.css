@@ -23,10 +23,14 @@
 html,
 body,
 #root {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   background: #06130f;
-  overflow: hidden;
+}
+
+html,
+body {
+  overflow-x: hidden;
 }
 
 * {
@@ -43,6 +47,24 @@ body,
   direction: rtl;
   text-align: right;
   line-height: 1.35;
+}
+
+.slide-page {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.slide-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
 }
 
 /* sequential reveal */
@@ -212,11 +234,11 @@ body,
   body,
   #root {
     overflow: visible;
-    height: auto;
+    min-height: auto;
     background: white;
   }
-  .no-print {
-    display: none !important;
+  .slide-page {
+    break-after: page;
   }
 }
 
