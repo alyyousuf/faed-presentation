@@ -1,0 +1,241 @@
+@import "@fontsource/cairo/arabic-400.css";
+@import "@fontsource/cairo/arabic-600.css";
+@import "@fontsource/cairo/arabic-700.css";
+@import "@fontsource/cairo/arabic-800.css";
+@import "@fontsource/cairo/arabic-900.css";
+@import "@fontsource/cairo/latin-400.css";
+@import "@fontsource/cairo/latin-600.css";
+@import "@fontsource/cairo/latin-700.css";
+@import "@fontsource/cairo/latin-800.css";
+@import "@fontsource/cairo/latin-900.css";
+@import "tailwindcss";
+
+:root {
+  --emerald: #075e47;
+  --green: #95c11f;
+  --navy: #142c3e;
+  --gold: #d5a84f;
+  --mint: #e7f5ed;
+  --off: #f8faf8;
+  --char: #263238;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #06130f;
+  overflow: hidden;
+}
+
+* {
+  font-family: "Cairo", sans-serif !important;
+  box-sizing: border-box;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  direction: rtl;
+  text-align: right;
+  line-height: 1.35;
+}
+
+/* sequential reveal */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideR {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes growY {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.rv {
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.rv-fade {
+  opacity: 0;
+  animation: fadein 0.9s ease forwards;
+  animation-delay: var(--d, 0s);
+}
+.rv-r {
+  opacity: 0;
+  animation: slideR 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.rv-pop {
+  opacity: 0;
+  animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+  animation-delay: var(--d, 0s);
+}
+.rv-grow {
+  transform-origin: right center;
+  transform: scaleX(0);
+  animation: grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.rv-growY {
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  animation: growY 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+.draw {
+  stroke-dasharray: var(--len, 1000);
+  stroke-dashoffset: var(--len, 1000);
+  animation: draw 1.6s ease forwards;
+  animation-delay: var(--d, 0s);
+}
+.float {
+  animation: floaty 5s ease-in-out infinite;
+}
+.flow {
+  stroke-dasharray: 8 12;
+  animation: dash 1.2s linear infinite;
+}
+
+.shadow-float {
+  box-shadow: 0 24px 60px -18px rgba(7, 40, 30, 0.35), 0 4px 14px rgba(7, 40, 30, 0.08);
+}
+.shadow-dark {
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6);
+}
+
+.g-emerald {
+  background: linear-gradient(135deg, #075e47 0%, #04382b 100%);
+}
+.g-navy-em {
+  background: linear-gradient(135deg, #142c3e 0%, #075e47 100%);
+}
+.g-green-mint {
+  background: linear-gradient(135deg, #95c11f 0%, #e7f5ed 100%);
+}
+.g-gold {
+  background: linear-gradient(135deg, #d5a84f 0%, #a9822f 100%);
+}
+.g-dark {
+  background: radial-gradient(1200px 800px at 80% 10%, #0b7a5c 0%, #075e47 35%, #052e24 100%);
+}
+.text-gold-grad {
+  background: linear-gradient(90deg, #f3d58d, #d5a84f 60%, #b98a2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+  html,
+  body,
+  #root {
+    overflow: visible;
+    height: auto;
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@keyframes ring {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: var(--to);
+  }
+}
+.ring {
+  stroke-dashoffset: var(--len);
+  animation: ring 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+
+.rv-pop.float {
+  opacity: 0;
+  animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards, floaty 5s ease-in-out infinite;
+  animation-delay: var(--d, 0s), calc(var(--d, 0s) + 0.8s);
+}
